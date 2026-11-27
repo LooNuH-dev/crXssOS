@@ -1,10 +1,67 @@
 #include <Arduino.h>
+#include <Wire.h>
 
+#include "buttons.h"
+#include "logic.h"
+#include "pages.h"
+#include "pins.h"
+#include "sensor.h"
+#include "sound.h"
 #include "splash.h"
 #include "ui.h"
 
+namespace {
+const Page* const PAGES[] = {&PAGE_TEMP, &PAGE_ABOUT};
+constexpr int PAGE_COUNT = sizeof PAGES / sizeof PAGES[0];
+constexpr uint32_t REDRAW_MS = 1000;
+
+Buttons buttons;
+bool haveDisplay = false;
+int page = 0;
+uint32_t lastDrawMs = 0;
+
+void redraw() {
+    lastDrawMs = millis();
+    if (!haveDisplay) return;
+    display.clearDisplay();
+    PAGES[page]->draw();
+    drawBottomBar(PAGES[page]->title, page, PAGE_COUNT);
+    display.display();
+}
+}  // namespace
+
 void setup() {
-    if (uiBegin()) showSplash([] {});
+    Serial.begin(115200);
+    pinMode(PIN_BTN_BACK, INPUT_PULLUP);
+    pinMode(PIN_BTN_FWD, INPUT_PULLUP);
+
+    haveDisplay = uiBegin();
+    if (!haveDisplay) Serial.println("display driver failed to start");
+    Wire.beginTransmission(OLED_ADDRESS);
+    if (Wire.endTransmission() != 0) Serial.println("no OLED at 0x3C");
+
+    if (haveDisplay) {
+        showSplash(sensorBegin);
+    } else {
+        sensorBegin();
+        soundGreeting();
+    }
+    redraw();
 }
 
-void loop() {}
+void loop() {
+    const Event event = buttons.update(digitalRead(PIN_BTN_BACK) == LOW,
+                                       digitalRead(PIN_BTN_FWD) == LOW, millis());
+    if (event != Event::None) {
+        soundEvent(event);
+        if (event == Event::Action) {
+            PAGES[page]->action();
+        } else {
+            page = stepPage(page, event == Event::Back ? -1 : 1, PAGE_COUNT);
+        }
+        redraw();
+    } else if (millis() - lastDrawMs >= REDRAW_MS) {
+        redraw();
+    }
+    delay(1);
+}

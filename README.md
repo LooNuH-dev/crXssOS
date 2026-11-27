@@ -27,3 +27,18 @@ With the component side up and USB-C at the bottom, the buzzer is on the left si
 | LED green | 4 | through 220–330 Ω |
 
 OLED and BMP280 are powered from 3V3.
+
+## Build and flash
+
+Needs [PlatformIO](https://platformio.org/).
+
+```sh
+pio run -e esp32              # build
+pio run -e esp32 -t upload    # flash over USB
+pio device monitor            # serial log, 115200 baud
+sh test/host/run.sh           # host tests, needs only a C++17 compiler
+```
+
+## Controls
+
+Button 1 goes back, button 2 goes forward. Hold both for about 0.6 s for the page's action (on the temperature page: °C/°F).
