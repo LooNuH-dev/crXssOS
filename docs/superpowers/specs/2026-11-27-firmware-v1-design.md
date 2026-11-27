@@ -16,13 +16,13 @@ RGB LED behaviour (the LED stays off), Wi-Fi, settings storage.
 Libraries for the OLED and BMP280 are off the shelf. I2C needs `Wire.begin(22, 23)` (SDA, SCL).
 
 ## Behaviour
-- **Boot:** splash for about 2 s with a greeting melody; the sensor is initialised meanwhile. Left: Teto. Right: `crXssOS` in a console font, with a small `O` over a larger `X`; the `X` is bigger than the `O` and reads clearly.
+- **Boot:** splash for about 2 s with a greeting melody; the sensor is initialised meanwhile. Left: Teto. Right: the `crXssOS` logo: console-font letters with an `O` over a much larger `X`; the `X` is bigger than the `O` and reads clearly.
 - **Layout:** top area for the page; bottom bar with the page name (left), one marker per page with the current one highlighted, and `n/total`.
 - **Buttons:** 1 = back, 2 = forward, wrapping around. A single press acts on release, so a two-button hold does not also turn a page.
 - **Action:** hold both buttons for about 0.6 s.
 - **Sound:** distinct short beeps for back, forward and action.
 - **Temperature page:** large value, icon, 0-40 °C scale. Action toggles °C/°F. Shows `NO SENSOR` if the BMP280 does not respond.
-- **About page:** name, version, board, author `LooNuH`, repository. Action does nothing.
+- **About page:** a designed, centred screen: the same `crXssOS` logo as on the splash, the version and `by LooNuH`; nothing else. Action does nothing.
 
 ## Constraints
 - The BMP280 can read high from self-heating and nearby parts: keep a calibration offset to trim against a reference thermometer.
