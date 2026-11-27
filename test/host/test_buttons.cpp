@@ -95,9 +95,12 @@ static void two_presses() {
 static void wrap() {
     Sim s;
     s.now = 0xFFFFFF00u;
+    const uint32_t start = s.now;
     s.run(true, true, 800);
     s.idle();
     assert(s.events == Events{Event::Action});
+    const uint32_t held = s.times[0] - start;
+    assert(held >= 600 && held <= 650);
 }
 
 int main() {
