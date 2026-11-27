@@ -16,7 +16,7 @@ RGB LED behaviour (the LED stays off), Wi-Fi, settings storage.
 Libraries for the OLED and BMP280 are off the shelf. I2C needs `Wire.begin(22, 23)` (SDA, SCL).
 
 ## Behaviour
-- **Boot:** splash for about 2 s with a greeting melody; the sensor is initialised meanwhile. Left: Teto. Right: the `crXssOS` logo: ordinary console-font text, all letters the same size, with a circle centred on the `X` that spans from the middle of `r` to the middle of the first `s`.
+- **Boot:** splash for about 2 s with a greeting melody; the sensor is initialised meanwhile. Left: Teto. Right: the `crXssOS` logo: ordinary console-font text, all letters the same size, with a 2 px circle centred on the `X` that spans from the middle of `r` to the middle of the first `s`.
 - **Layout:** top area for the page; bottom bar with the page name (left), one marker per page with the current one highlighted, and `n/total`.
 - **Buttons:** 1 = back, 2 = forward, wrapping around. A single press acts on release, so a two-button hold does not also turn a page.
 - **Action:** hold both buttons for about 0.6 s.
