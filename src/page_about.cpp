@@ -13,10 +13,10 @@ void printCentred(const char* text, int y) {
 }
 
 void draw() {
-    drawLogo((display.width() - LOGO_WIDTH) / 2, LOGO_ABOVE);
+    drawLogo((display.width() - LOGO_WIDTH) / 2, 8);
     display.setTextSize(1);
-    display.cp437(true);  // 250 is the middle dot in code page 437
-    printCentred("v0.1 \xFA by LooNuH", 41);
+    printCentred("v0.1", 32);
+    printCentred("by LooNuH", 42);
 }
 
 void none() {}
