@@ -1,5 +1,10 @@
 #include <Arduino.h>
 
-void setup() {}
+#include "splash.h"
+#include "ui.h"
+
+void setup() {
+    if (uiBegin()) showSplash([] {});
+}
 
 void loop() {}
