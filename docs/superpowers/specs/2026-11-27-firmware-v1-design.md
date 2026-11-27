@@ -1,0 +1,30 @@
+# crXssOS firmware v1: design
+
+Hardware and pins: see `README.md`. Written from scratch; no MPU6500.
+
+## Goal
+First usable firmware: boot splash, paged menu, room thermometer, About page.
+
+## Non-goals
+RGB LED behaviour (the LED stays off), Wi-Fi, settings storage.
+
+## Approaches
+- **Chosen: Arduino framework + PlatformIO, small modules** (display, buttons, sound, one file per page). Adding a page barely touches the rest.
+- Single sketch: faster at first, hard to follow as menus grow.
+- ESP-IDF: more control, much more code for this scope.
+
+Libraries for the OLED and BMP280 are off the shelf. I2C needs `Wire.begin(22, 23)` (SDA, SCL).
+
+## Behaviour
+- **Boot:** splash for about 2 s with a greeting melody; the sensor is initialised meanwhile. Left: Teto. Right: the `crXssOS` logo: ordinary console-font text, all letters the same size, with a circle centred on the `X` that spans from the middle of `r` to the middle of the first `s`.
+- **Layout:** top area for the page; bottom bar with the page name (left), one marker per page with the current one highlighted, and `n/total`.
+- **Buttons:** 1 = back, 2 = forward, wrapping around. A single press acts on release, so a two-button hold does not also turn a page.
+- **Action:** hold both buttons for about 0.6 s.
+- **Sound:** distinct short beeps for back, forward and action.
+- **Temperature page:** large value, icon, 0-40 °C scale. Action toggles °C/°F. Shows `NO SENSOR` if the BMP280 does not respond.
+- **About page:** a designed, centred screen: the same `crXssOS` logo as on the splash, the version and `by LooNuH`; nothing else. Action does nothing.
+
+## Constraints
+- The BMP280 can read high from self-heating and nearby parts: keep a calibration offset to trim against a reference thermometer.
+- The repository is public: Teto is our own simple pixel art, in a separate file so it is easy to replace.
+- The RGB LED is common cathode; v1 does not use it, so the LED pins are left unconfigured.
