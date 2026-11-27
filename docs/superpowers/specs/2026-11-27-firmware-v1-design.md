@@ -27,4 +27,4 @@ Libraries for the OLED and BMP280 are off the shelf. I2C needs `Wire.begin(22, 2
 ## Constraints
 - The BMP280 can read high from self-heating and nearby parts: keep a calibration offset to trim against a reference thermometer.
 - The repository is public: Teto is our own simple pixel art, in a separate file so it is easy to replace.
-- RGB LED type (common cathode or anode) is unknown; to keep it off, the LED pins are left unconfigured.
+- The RGB LED is common cathode; v1 does not use it, so the LED pins are left unconfigured.

@@ -7,7 +7,7 @@ Firmware for the ESP32-WROOM-32, written from scratch with no code carried over 
 - ESP32-WROOM-32 dev board
 - GME12864-11 OLED, SSD1306, 128x64, I²C
 - BMP280 barometer, I²C
-- RGB LED
+- RGB LED, common cathode (not driven yet)
 - 2 tactile buttons
 - Piezo buzzer
 
