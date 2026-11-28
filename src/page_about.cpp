@@ -18,8 +18,6 @@ void draw() {
     printCentred("v0.1", 32);
     printCentred("by LooNuH", 42);
 }
-
-void none() {}
 }  // namespace
 
-const Page PAGE_ABOUT = {"ABOUT", draw, none};
+const Page PAGE_ABOUT = {"ABOUT", draw, nullptr};

@@ -48,8 +48,6 @@ void draw() {
     display.print(DEGREE);
     display.print('C');
 }
-
-void none() {}
 }  // namespace
 
-const Page PAGE_TEMP = {"TEMP", draw, none};
+const Page PAGE_TEMP = {"TEMP", draw, nullptr};

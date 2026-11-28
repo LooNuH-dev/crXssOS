@@ -41,4 +41,4 @@ sh test/host/run.sh           # host tests, needs only a C++17 compiler
 
 ## Controls
 
-Button 1 goes back, button 2 goes forward. Hold both for about 0.6 s for the page's action.
+Button 1 goes back, button 2 goes forward. Hold both for about 0.6 s for the page's action; on a page without one the hold gives a low double beep.

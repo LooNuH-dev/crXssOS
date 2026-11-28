@@ -52,16 +52,20 @@ void setup() {
 void loop() {
     const Event event = buttons.update(digitalRead(PIN_BTN_BACK) == LOW,
                                        digitalRead(PIN_BTN_FWD) == LOW, millis());
-    if (event != Event::None) {
-        soundEvent(event);
+    if (event == Event::Action && !PAGES[page]->action) {
+        soundNoAction();
+    } else if (event != Event::None) {
         if (event == Event::Action) {
             PAGES[page]->action();
         } else {
             page = stepPage(page, event == Event::Back ? -1 : 1, PAGE_COUNT);
         }
+        // The redraw stalls the loop for a while, so the beep starts after it.
         redraw();
-    } else if (millis() - lastDrawMs >= REDRAW_MS) {
-        redraw();
+        soundEvent(event);
+    } else if (!soundPlaying() && millis() - lastDrawMs >= REDRAW_MS) {
+        redraw();  // put off while sounding, so beeps stop on time
     }
+    soundUpdate();
     delay(1);
 }
