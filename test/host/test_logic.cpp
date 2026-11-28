@@ -2,6 +2,7 @@
 #include <cmath>
 #include <cstdio>
 #include <cstring>
+#include <initializer_list>
 
 #include "logic.h"
 
@@ -43,6 +44,24 @@ static void text_width() {
     assert(textWidth(9, 2) == 106);
 }
 
+static void volume_cycles() {
+    assert(nextVolume(Volume::Off) == Volume::Low);
+    assert(nextVolume(Volume::Low) == Volume::Medium);
+    assert(nextVolume(Volume::Medium) == Volume::Loud);
+    assert(nextVolume(Volume::Loud) == Volume::Off);
+}
+
+static void stored_volume() {
+    assert(volumeFromStored(0) == Volume::Off);
+    assert(volumeFromStored(1) == Volume::Low);
+    assert(volumeFromStored(2) == Volume::Medium);
+    assert(volumeFromStored(3) == Volume::Loud);
+    // nothing stored, or garbage
+    for (int bad : {-1, 4, 255, 1000}) {
+        assert(volumeFromStored(bad) == Volume::Loud);
+    }
+}
+
 static void step_page() {
     assert(stepPage(0, -1, 2) == 1);
     assert(stepPage(1, 1, 2) == 0);
@@ -50,7 +69,8 @@ static void step_page() {
 
 int main() {
     void (*tests[])() = {valid_temp, text_width,
-                         temp_layout_fits_and_centres, step_page};
+                         temp_layout_fits_and_centres, volume_cycles,
+                         stored_volume, step_page};
     int n = 0;
     for (auto t : tests) {
         t();

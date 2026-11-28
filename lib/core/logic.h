@@ -1,4 +1,12 @@
 #pragma once
+#include <stdint.h>
+
+enum class Volume : uint8_t { Off, Low, Medium, Loud };
+
+// OFF -> LOW -> MEDIUM -> LOUD -> OFF.
+Volume nextVolume(Volume v);
+// The saved number as a volume; Loud if it is missing or out of range.
+Volume volumeFromStored(int stored);
 
 // True for a reading the BMP280 can really report (-40..85 °C); false for NaN.
 bool validTemp(float c);

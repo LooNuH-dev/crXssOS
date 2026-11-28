@@ -9,4 +9,5 @@ struct Page {
 };
 
 extern const Page PAGE_TEMP;
+extern const Page PAGE_SETTINGS;
 extern const Page PAGE_ABOUT;

@@ -1,22 +1,12 @@
-#include <string.h>
-
-#include "logic.h"
 #include "logo.h"
 #include "pages.h"
 #include "ui.h"
 
 namespace {
-void printCentred(const char* text, int y) {
-    const int width = textWidth(strlen(text), 1);
-    display.setCursor((display.width() - width) / 2, y);
-    display.print(text);
-}
-
 void draw() {
     drawLogo((display.width() - LOGO_WIDTH) / 2, 8);
-    display.setTextSize(1);
-    printCentred("v0.1", 32);
-    printCentred("by LooNuH", 42);
+    printCentred("v0.1", 32, 1);
+    printCentred("by LooNuH", 42, 1);
 }
 }  // namespace
 

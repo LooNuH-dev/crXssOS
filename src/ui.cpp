@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "logic.h"
 #include "pins.h"
 
 Adafruit_SSD1306 display(128, 64, &Wire, -1);
@@ -18,6 +19,12 @@ bool uiBegin() {
     // character, whose blank column is off screen, to the next line.
     display.setTextWrap(false);
     return true;
+}
+
+void printCentred(const char* text, int y, int size) {
+    display.setTextSize(size);
+    display.setCursor((display.width() - textWidth(strlen(text), size)) / 2, y);
+    display.print(text);
 }
 
 void drawBottomBar(const char* title, int page, int count) {

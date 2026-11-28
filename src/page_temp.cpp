@@ -24,11 +24,7 @@ void draw() {
     display.setTextColor(SSD1306_WHITE);
 
     if (!validTemp(c)) {
-        constexpr char TEXT[] = "NO SENSOR";
-        display.setTextSize(2);
-        display.setCursor((display.width() - textWidth(sizeof TEXT - 1, 2)) / 2,
-                          (BOTTOM_BAR_Y - 7 * 2) / 2);
-        display.print(TEXT);
+        printCentred("NO SENSOR", (BOTTOM_BAR_Y - 7 * 2) / 2, 2);
         return;
     }
 

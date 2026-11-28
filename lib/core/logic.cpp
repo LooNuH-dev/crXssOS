@@ -21,6 +21,17 @@ TempLayout tempLayout(int chars, int width, int height) {
     return l;
 }
 
+Volume nextVolume(Volume v) {
+    return static_cast<Volume>((static_cast<int>(v) + 1) % 4);
+}
+
+Volume volumeFromStored(int stored) {
+    if (stored < 0 || stored > static_cast<int>(Volume::Loud)) {
+        return Volume::Loud;
+    }
+    return static_cast<Volume>(stored);
+}
+
 int stepPage(int page, int delta, int count) {
     return (page + delta + count) % count;
 }

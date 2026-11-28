@@ -6,7 +6,7 @@ Hardware and pins: see `README.md`. Written from scratch; no MPU6500.
 First usable firmware: boot splash, paged menu, room thermometer, About page.
 
 ## Non-goals
-RGB LED behaviour (the LED stays off), Wi-Fi, settings storage.
+RGB LED behaviour (the LED stays off), Wi-Fi.
 
 ## Approaches
 - **Chosen: Arduino framework + PlatformIO, small modules** (display, buttons, sound, one file per page). Adding a page barely touches the rest.
@@ -22,6 +22,8 @@ Libraries for the OLED and BMP280 are off the shelf. I2C needs `Wire.begin(22, 2
 - **Action:** hold both buttons for about 0.6 s.
 - **Sound:** distinct short beeps for back, forward and action, and a low double beep for a hold on a page without an action. Beeps do not block button polling.
 - **Temperature page:** only a thermometer icon and the value in °C, as large as fits, centred above the bottom bar. Shows `NO SENSOR` if the BMP280 does not respond.
+- **Page order:** temperature, settings, about.
+- **Settings page:** buzzer volume, shown large. Action steps OFF, LOW, MEDIUM, LOUD, OFF; the confirmation beep plays at the new level. Volume is the PWM duty (LEDC), one table in `src/sound.cpp`. Saved in NVS and loaded before the splash, so the greeting follows it; a missing or out-of-range value means LOUD. OFF is fully silent, with the buzzer pin low.
 - **About page:** a designed, centred screen: the same `crXssOS` logo as on the splash, the version and `by LooNuH`; nothing else. No action.
 
 ## Constraints

@@ -11,7 +11,7 @@
 #include "ui.h"
 
 namespace {
-const Page* const PAGES[] = {&PAGE_TEMP, &PAGE_ABOUT};
+const Page* const PAGES[] = {&PAGE_TEMP, &PAGE_SETTINGS, &PAGE_ABOUT};
 constexpr int PAGE_COUNT = sizeof PAGES / sizeof PAGES[0];
 constexpr uint32_t REDRAW_MS = 1000;
 
@@ -34,6 +34,7 @@ void setup() {
     Serial.begin(115200);
     pinMode(PIN_BTN_BACK, INPUT_PULLUP);
     pinMode(PIN_BTN_FWD, INPUT_PULLUP);
+    soundBegin();  // before the greeting, which follows the saved volume
 
     haveDisplay = uiBegin();
     if (!haveDisplay) Serial.println("display driver failed to start");
