@@ -21,7 +21,7 @@ Libraries for the OLED and BMP280 are off the shelf. I2C needs `Wire.begin(22, 2
 - **Buttons:** 1 = back, 2 = forward, wrapping around. A single press acts on release, so a two-button hold does not also turn a page.
 - **Action:** hold both buttons for about 0.6 s.
 - **Sound:** distinct short beeps for back, forward and action.
-- **Temperature page:** large value in °C and an icon. Shows `NO SENSOR` if the BMP280 does not respond.
+- **Temperature page:** only a thermometer icon and the value in °C, as large as fits, centred above the bottom bar. Shows `NO SENSOR` if the BMP280 does not respond.
 - **About page:** a designed, centred screen: the same `crXssOS` logo as on the splash, the version and `by LooNuH`; nothing else. Action does nothing.
 
 ## Constraints
