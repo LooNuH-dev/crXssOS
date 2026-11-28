@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "logic.h"
 #include "pins.h"
 
 Adafruit_SSD1306 display(128, 64, &Wire, -1);
@@ -11,7 +12,19 @@ Adafruit_SSD1306 display(128, 64, &Wire, -1);
 bool uiBegin() {
     Wire.begin(PIN_SDA, PIN_SCL);
     // periphBegin=false: the bus is already started on our pins.
-    return display.begin(SSD1306_SWITCHCAPVCC, OLED_ADDRESS, true, false);
+    if (!display.begin(SSD1306_SWITCHCAPVCC, OLED_ADDRESS, true, false)) {
+        return false;
+    }
+    // A row may end flush with the screen edge; wrapping would move its last
+    // character, whose blank column is off screen, to the next line.
+    display.setTextWrap(false);
+    return true;
+}
+
+void printCentred(const char* text, int y, int size) {
+    display.setTextSize(size);
+    display.setCursor((display.width() - textWidth(strlen(text), size)) / 2, y);
+    display.print(text);
 }
 
 void drawBottomBar(const char* title, int page, int count) {

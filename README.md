@@ -39,6 +39,12 @@ pio device monitor            # serial log, 115200 baud
 sh test/host/run.sh           # host tests, needs only a C++17 compiler
 ```
 
+## Pages
+
+- **TEMP**: room temperature in °C.
+- **SETTINGS**: buzzer volume. Each hold steps OFF, LOW, MEDIUM, LOUD and back to OFF; the beep that confirms it plays at the new level. The level is kept across power cycles. The default is LOUD, and the boot melody follows the setting.
+- **ABOUT**: logo, version and author.
+
 ## Controls
 
-Button 1 goes back, button 2 goes forward. Hold both for about 0.6 s for the page's action (on the temperature page: °C/°F).
+Button 1 goes back, button 2 goes forward. Hold both for about 0.6 s for the page's action; on a page without one the hold gives a low double beep.

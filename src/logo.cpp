@@ -26,11 +26,24 @@ void drawLogo(int x, int y) {
     // is centred on the X and spans from the middle of "r" to the middle of the
     // first "s", two characters apart: 24 px.
     constexpr int CIRCLE_LEFT = 17;
+    constexpr char TEXT[] = "crXssOS";
+    constexpr int CHAR_WIDTH = 12;
+
+    drawRing(x + CIRCLE_LEFT, y - LOGO_ABOVE, 2 * x + 57, 2 * y + 13);
+
+    // The circle passes behind "r" and the first "s": a 1 px dark outline cuts
+    // it around them.
+    for (int i : {1, 3}) {
+        for (int dy = -1; dy <= 1; ++dy) {
+            for (int dx = -1; dx <= 1; ++dx) {
+                display.drawChar(x + i * CHAR_WIDTH + dx, y + dy, TEXT[i],
+                                 SSD1306_BLACK, SSD1306_BLACK, 2);
+            }
+        }
+    }
 
     display.setTextSize(2);
     display.setTextColor(SSD1306_WHITE);  // one colour = transparent background
     display.setCursor(x, y);
-    display.print("crXssOS");
-
-    drawRing(x + CIRCLE_LEFT, y - LOGO_ABOVE, 2 * x + 57, 2 * y + 13);
+    display.print(TEXT);
 }
