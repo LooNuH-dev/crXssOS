@@ -2,7 +2,6 @@
 
 namespace {
 constexpr uint32_t DEBOUNCE_MS = 25;
-constexpr uint32_t HOLD_MS = 600;
 }  // namespace
 
 // Times are compared by unsigned subtraction, so a millis() wrap is harmless.
@@ -11,37 +10,21 @@ void Buttons::Debounced::update(bool level, uint32_t nowMs) {
         raw = level;
         rawSince = nowMs;
     } else if (nowMs - rawSince >= DEBOUNCE_MS) {
+        if (down && !raw) released = true;
         down = raw;
     }
 }
 
-Event Buttons::update(bool back, bool fwd, uint32_t nowMs) {
-    back_.update(back, nowMs);
-    fwd_.update(fwd, nowMs);
+Event Buttons::update(bool back, bool fwd, bool action, uint32_t nowMs) {
+    const bool levels[] = {back, fwd, action};
+    for (int i = 0; i < 3; ++i) buttons_[i].update(levels[i], nowMs);
 
-    if (!back_.down && !fwd_.down) {
-        const Event released = chord_ ? Event::None : single_;
-        single_ = Event::None;
-        chord_ = bothHeld_ = fired_ = false;
-        return released;
-    }
-
-    if (single_ == Event::None) {
-        single_ = back_.down ? Event::Back : Event::Forward;
-    }
-
-    if (!(back_.down && fwd_.down)) {
-        bothHeld_ = false;  // the hold timer restarts
-        return Event::None;
-    }
-    chord_ = true;
-    if (!bothHeld_) {
-        bothHeld_ = true;
-        bothSince_ = nowMs;
-    }
-    if (!fired_ && nowMs - bothSince_ >= HOLD_MS) {
-        fired_ = true;
-        return Event::Action;
+    constexpr Event EVENTS[] = {Event::Back, Event::Forward, Event::Action};
+    for (int i = 0; i < 3; ++i) {
+        if (buttons_[i].released) {
+            buttons_[i].released = false;
+            return EVENTS[i];
+        }
     }
     return Event::None;
 }

@@ -34,6 +34,7 @@ void setup() {
     Serial.begin(115200);
     pinMode(PIN_BTN_BACK, INPUT_PULLUP);
     pinMode(PIN_BTN_FWD, INPUT_PULLUP);
+    pinMode(PIN_BTN_ACTION, INPUT_PULLUP);
     soundBegin();  // before the greeting, which follows the saved volume
 
     haveDisplay = uiBegin();
@@ -52,7 +53,8 @@ void setup() {
 
 void loop() {
     const Event event = buttons.update(digitalRead(PIN_BTN_BACK) == LOW,
-                                       digitalRead(PIN_BTN_FWD) == LOW, millis());
+                                       digitalRead(PIN_BTN_FWD) == LOW,
+                                       digitalRead(PIN_BTN_ACTION) == LOW, millis());
     if (event == Event::Action && !PAGES[page]->action) {
         soundNoAction();
     } else if (event != Event::None) {

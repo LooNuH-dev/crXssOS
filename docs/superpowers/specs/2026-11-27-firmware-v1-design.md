@@ -18,9 +18,9 @@ Libraries for the OLED and BMP280 are off the shelf. I2C needs `Wire.begin(22, 2
 ## Behaviour
 - **Boot:** splash for about 2 s with a greeting melody; the sensor is initialised meanwhile. Left: Teto. Right: the `crXssOS` logo: ordinary console-font text, all letters the same size, with a 2 px circle centred on the `X` that spans from the middle of `r` to the middle of the first `s`. The circle passes behind those two letters: each has a 1 px dark outline.
 - **Layout:** top area for the page; bottom bar with the page name (left), one marker per page with the current one highlighted, and `n/total`.
-- **Buttons:** 1 = back, 2 = forward, wrapping around. A single press acts on release, so a two-button hold does not also turn a page.
-- **Action:** hold both buttons for about 0.6 s.
-- **Sound:** distinct short beeps for back, forward and action, and a low double beep for a hold on a page without an action. Beeps do not block button polling.
+- **Buttons:** 1 = back, 2 = forward, wrapping around; a third is the action button. Each acts on release, independently of the others.
+- **Action:** press the action button.
+- **Sound:** distinct short beeps for back, forward and action, and a low double beep for the action button on a page without an action. Beeps do not block button polling.
 - **Temperature page:** only a thermometer icon and the value in °C, as large as fits, centred above the bottom bar. Shows `NO SENSOR` if the BMP280 does not respond.
 - **Page order:** temperature, settings, about.
 - **Settings page:** buzzer volume, shown large. Action steps OFF, LOW, MEDIUM, LOUD, OFF; the confirmation beep plays at the new level. Volume is the PWM duty (LEDC), one table in `src/sound.cpp`. Saved in NVS and loaded before the splash, so the greeting follows it; a missing or out-of-range value means LOUD. OFF is fully silent, with the buzzer pin low.
