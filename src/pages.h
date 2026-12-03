@@ -1,7 +1,7 @@
 #pragma once
 
 // A menu page. draw() paints above the bottom bar into an already cleared
-// buffer; action() handles the two-button hold, nullptr if the page has none.
+// buffer; action() handles the action button, nullptr if the page has none.
 struct Page {
     const char* title;
     void (*draw)();
